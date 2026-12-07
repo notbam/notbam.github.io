@@ -639,6 +639,33 @@
       margin-bottom: 14px;
       font-weight: 500;
     }
+
+    .floating-home-btn {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(28, 26, 24, 0.92);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .floating-home-btn:active {
+      transform: scale(0.95);
+      background: #111111;
+    }
   </style>
 </head>
 <body>
@@ -1160,7 +1187,7 @@
           <article class="rot-card">
             <div class="rot-head" onclick="openCategory('${cat.id}')">
               <span class="rot-cat-name">${cat.title}</span>
-              <span class="rot-cat-link">전체 ${items.length}종 →</span>
+              <span class="rot-cat-link">전체보기 →</span>
             </div>
             <div class="rot-stage" id="stage-${cat.id}" onclick="openCurrentRot('${cat.id}')">
               <img src="${first.img}" alt="${first.title}" id="img-${cat.id}" />
@@ -1296,5 +1323,7 @@
 
     initShowcase();
   </script>
+
+  <button class="floating-home-btn" onclick="goHome()" aria-label="메인으로">↑ 메인으로</button>
 </body>
 </html>
