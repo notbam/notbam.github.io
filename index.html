@@ -644,27 +644,75 @@
       position: fixed;
       right: 16px;
       bottom: calc(20px + env(safe-area-inset-bottom));
-      z-index: 90;
+      z-index: 95;
+      width: 48px;
+      height: 48px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      background: rgba(28, 26, 24, 0.92);
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(28, 26, 24, 0.94);
       color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       cursor: pointer;
       transition: transform 0.15s ease, background 0.15s ease;
     }
     .floating-home-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
       background: #111111;
+    }
+    .floating-menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 92;
+      background: rgba(0, 0, 0, 0.18);
+      display: none;
+    }
+    .floating-menu-backdrop.open {
+      display: block;
+    }
+    .floating-menu-sheet {
+      position: fixed;
+      right: 16px;
+      bottom: calc(78px + env(safe-area-inset-bottom));
+      z-index: 96;
+      min-width: 176px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .floating-menu-sheet.open {
+      display: flex;
+    }
+    .floating-menu-item {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: #1c1a18;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .floating-menu-item:hover,
+    .floating-menu-item:active {
+      background: #f5f2ed;
+    }
+    .floating-menu-item.is-home {
+      font-weight: 700;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 10px 10px 4px 4px;
+      margin-bottom: 2px;
     }
   </style>
 </head>
@@ -1321,9 +1369,42 @@
       document.getElementById('inqBackdrop').classList.remove('open');
     }
 
+    function toggleFloatingMenu() {
+      const sheet = document.getElementById('floatingMenuSheet');
+      const backdrop = document.getElementById('floatingMenuBackdrop');
+      const isOpen = sheet.classList.contains('open');
+      sheet.classList.toggle('open', !isOpen);
+      backdrop.classList.toggle('open', !isOpen);
+    }
+
+    function selectFloatingMenu(viewId) {
+      document.getElementById('floatingMenuSheet').classList.remove('open');
+      document.getElementById('floatingMenuBackdrop').classList.remove('open');
+      if (viewId === 'home') {
+        goHome();
+      } else {
+        openCategory(viewId);
+      }
+    }
+
     initShowcase();
   </script>
 
-  <button class="floating-home-btn" onclick="goHome()" aria-label="메인으로">↑ 메인으로</button>
+  <div class="floating-menu-backdrop" id="floatingMenuBackdrop" onclick="toggleFloatingMenu()"></div>
+  <div class="floating-menu-sheet" id="floatingMenuSheet" role="menu" aria-label="카테고리 메뉴">
+    <button class="floating-menu-item is-home" onclick="selectFloatingMenu('home')">메인으로</button>
+    <button class="floating-menu-item" onclick="selectFloatingMenu('collar')">목갑 (초커)</button>
+    <button class="floating-menu-item" onclick="selectFloatingMenu('cuffs')">수족갑</button>
+    <button class="floating-menu-item" onclick="selectFloatingMenu('belt')">바디 벨트 · 세트</button>
+    <button class="floating-menu-item" onclick="selectFloatingMenu('impact')">타격도구</button>
+    <button class="floating-menu-item" onclick="selectFloatingMenu('wearing')">착용이미지</button>
+  </div>
+  <button class="floating-home-btn" onclick="toggleFloatingMenu()" aria-label="카테고리 메뉴 열기">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="20" y2="12"></line>
+      <line x1="4" y1="18" x2="20" y2="18"></line>
+    </svg>
+  </button>
 </body>
 </html>
