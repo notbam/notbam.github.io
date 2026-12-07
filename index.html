@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>낮저밤이 · NOTBAM</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --bg-card: #ffffff;
+      --bg-soft: #f2eee8;
+      --border: rgba(45, 42, 38, 0.09);
+      --border-strong: rgba(45, 42, 38, 0.18);
+      --text: #22201e;
+      --text-muted: #6b655e;
+      --text-dim: #9c958c;
+      --sky: #6b9ac4;
+      --sky-soft: rgba(107, 154, 196, 0.13);
+      --sky-deep: #48759e;
+      --kakao: #fee500;
+      --kakao-text: #191919;
+      --line: #06c755;
+      --line-text: #ffffff;
+      --radius: 16px;
+      --max-w: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100%;
+    }
+
+    body {
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* 1. Top 1/4 Logo Section (on Main) */
+    .logo-hero {
+      min-height: 24vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 22px 20px 18px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .logo-img {
+      width: clamp(104px, 22vw, 136px);
+      height: clamp(104px, 22vw, 136px);
+      object-fit: contain;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .logo-en {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 12px;
+      letter-spacing: 0.34em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .logo-sub {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+
+    /* Compact Header for Category View */
+    .compact-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .compact-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+    }
+
+    .compact-logo {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .compact-brand strong {
+      font-size: 18px;
+      letter-spacing: 0.08em;
+    }
+
+    .compact-brand span {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--sky-deep);
+    }
+
+    /* 2. Category Menu Bar */
+    .menu-bar {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      justify-content: flex-start;
+    }
+
+    @media (min-width: 640px) {
+      .menu-inner {
+        justify-content: center;
+      }
+    }
+
+    .menu-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .menu-btn {
+      flex: 0 0 auto;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .menu-btn.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* 3. Rotating Showcase by Category */
+    .showcase-list {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 22px 20px 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 760px) {
+      .showcase-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .rot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(34, 32, 30, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rot-head {
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .rot-cat-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .rot-cat-link {
+      font-size: 12px;
+      color: var(--sky-deep);
+      font-weight: 600;
+    }
+
+    .rot-stage {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-soft);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .rot-empty {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-dim);
+      font-size: 13px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .rot-empty strong {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .rot-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.38s ease;
+    }
+
+    .rot-stage img.fading {
+      opacity: 0.25;
+    }
+
+    .rot-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 26px 14px 12px;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(20,18,16,0.68) 100%);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .rot-prod-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      opacity: 0.85;
+      display: block;
+    }
+
+    .rot-prod-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .rot-dots {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+      padding-bottom: 3px;
+    }
+
+    .rot-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .rot-dot.on {
+      width: 14px;
+      background: #ffffff;
+    }
+
+    /* Category Preview View */
+    .cat-view-header {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-view-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .cat-view-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .preview-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 20px 36px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .preview-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 4px 14px rgba(34, 32, 30, 0.03);
+    }
+
+    .preview-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(34, 32, 30, 0.07);
+    }
+
+    .preview-img-wrap {
+      aspect-ratio: 4 / 3;
+      background: var(--bg-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .preview-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-code {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .preview-caption {
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .preview-tap {
+      font-size: 12px;
+      color: var(--sky-deep);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* 4. Bottom Inquiry Logo Footer */
+    .inquiry-footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 18px 20px 26px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .inquiry-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .logo-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .brand-inq-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(34, 32, 30, 0.07);
+      transition: transform 0.14s ease;
+    }
+
+    .brand-inq-btn:active {
+      transform: scale(0.97);
+    }
+
+    .brand-inq-kakao {
+      background: var(--kakao);
+      color: var(--kakao-text);
+    }
+
+    .brand-inq-line {
+      background: var(--line);
+      color: var(--line-text);
+    }
+
+    .brand-inq-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .copyright {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* Modal / Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(20, 18, 16, 0.55);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+    }
+
+    .modal-sheet {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px 20px calc(22px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 20px;
+        padding: 24px;
+      }
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .modal-visual {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 14px;
+      background: var(--bg-soft);
+    }
+
+    .modal-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spec-list {
+      border-top: 1px solid var(--border);
+      margin: 14px 0 18px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .spec-label {
+      color: var(--text-dim);
+    }
+
+    .spec-val {
+      color: var(--text);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-kakao {
+      background: var(--kakao);
+      color: var(--kakao-text);
+    }
+
+    .btn-line {
+      background: var(--line);
+      color: var(--line-text);
+    }
+
+    .btn-ghost {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .notice-pill {
+      font-size: 12.5px;
+      color: var(--sky-deep);
+      background: var(--sky-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Main Page -->
+  <section id="homeView" class="view active">
+    <!-- Top 1/4 Logo -->
+    <header class="logo-hero" onclick="goHome()">
+      <img class="logo-img" src="images/logo.jpg" alt="낮저밤이 로고" />
+      <div class="logo-en">NOTBAM.KR</div>
+      <p class="logo-sub">목갑 · 수족갑 · 바디 벨트 컬렉션</p>
+    </header>
+
+    <!-- Category Menu -->
+    <nav class="menu-bar" aria-label="카테고리 메뉴">
+      <div class="menu-inner">
+        <button class="menu-btn active" data-view="home" onclick="goHome()">메인</button>
+        <button class="menu-btn" data-view="collar" onclick="openCategory('collar')">목갑 (초커)</button>
+        <button class="menu-btn" data-view="cuffs" onclick="openCategory('cuffs')">수족갑</button>
+        <button class="menu-btn" data-view="belt" onclick="openCategory('belt')">바디 벨트 · 세트</button>
+        <button class="menu-btn" data-view="wearing" onclick="openCategory('wearing')">착용이미지</button>
+        <button class="menu-btn" data-view="impact" onclick="openCategory('impact')">타격도구</button>
+      </div>
+    </nav>
+
+    <!-- Category-ordered Random Rotating Product Images -->
+    <main class="showcase-list" id="showcaseList"></main>
+  </section>
+
+  <!-- 2. Category Preview Page -->
+  <section id="catView" class="view">
+    <div class="compact-header">
+      <div class="compact-brand" onclick="goHome()">
+        <img class="compact-logo" src="images/logo.jpg" alt="낮저밤이" />
+        <strong>낮저밤이</strong>
+        <span>NOTBAM</span>
+      </div>
+      <button class="back-btn" onclick="goHome()">← 메인으로</button>
+    </div>
+
+    <nav class="menu-bar" aria-label="카테고리 메뉴">
+      <div class="menu-inner">
+        <button class="menu-btn" data-view="home" onclick="goHome()">메인</button>
+        <button class="menu-btn" data-view="collar" onclick="openCategory('collar')">목갑 (초커)</button>
+        <button class="menu-btn" data-view="cuffs" onclick="openCategory('cuffs')">수족갑</button>
+        <button class="menu-btn" data-view="belt" onclick="openCategory('belt')">바디 벨트 · 세트</button>
+        <button class="menu-btn" data-view="wearing" onclick="openCategory('wearing')">착용이미지</button>
+        <button class="menu-btn" data-view="impact" onclick="openCategory('impact')">타격도구</button>
+      </div>
+    </nav>
+
+    <div class="cat-view-header">
+      <h1 class="cat-view-title" id="catViewTitle"></h1>
+      <p class="cat-view-desc" id="catViewDesc"></p>
+    </div>
+
+    <div class="preview-grid" id="previewGrid"></div>
+  </section>
+
+  <!-- 3. Bottom Kakao & LINE Logo Inquiry Bar -->
+  <footer class="inquiry-footer">
+    <div class="inquiry-label">1:1 제품 문의 및 상담</div>
+    <div class="logo-buttons">
+      <button class="brand-inq-btn brand-inq-kakao" onclick="openInquiry()">
+        <!-- KakaoTalk Speech Bubble Logo -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.85 5.31 4.65 6.73l-.96 3.56c-.08.3.26.54.52.37l4.26-2.82c.5.06 1.01.1 1.53.1 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+        </svg>
+        <span>카카오톡</span>
+        <span class="brand-inq-id">notbam69</span>
+      </button>
+
+      <a class="brand-inq-btn brand-inq-line" href="https://line.me/R/ti/p/~notbamshop">
+        <!-- LINE Speech Bubble Logo -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.95 10.6c0-4.08-3.57-7.4-7.95-7.4s-7.95 3.32-7.95 7.4c0 3.66 2.83 6.72 6.66 7.3.26.06.61.18.7.41.08.21.05.54.03.75l-.11.68c-.03.21-.16.82.72.45.88-.37 4.74-2.79 6.47-4.78 1.2-1.32 1.43-2.66 1.43-4.81z"/>
+        </svg>
+        <span>LINE</span>
+        <span class="brand-inq-id">notbamshop</span>
+      </a>
+    </div>
+    <div class="copyright">© 낮저밤이 · notbam.kr</div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-sheet" role="dialog" aria-modal="true">
+      <div class="modal-top">
+        <div>
+          <div id="mCode" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--sky-deep);font-weight:600;margin-bottom:4px;"></div>
+          <h3 id="mTitle" style="font-size:20px;font-weight:700;"></h3>
+        </div>
+        <button class="modal-close" onclick="closeModal()" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-visual" id="mVisual"></div>
+      <p id="mDesc" style="font-size:14px;color:var(--text-muted);"></p>
+      <div class="spec-list" id="mSpecs"></div>
+      <div class="contact-actions">
+        <button class="btn btn-kakao" style="flex:1;" onclick="openInquiry(currentItem)">카카오톡 문의</button>
+        <a class="btn btn-line" style="flex:1;" href="https://line.me/R/ti/p/~notbamshop">LINE 문의</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inquiry Modal -->
+  <div class="modal-backdrop" id="inqBackdrop" onclick="if(event.target===this) closeInq()">
+    <div class="modal-sheet" role="dialog" aria-modal="true">
+      <div class="modal-top">
+        <div>
+          <div style="font-size:11px;color:var(--sky-deep);font-weight:600;margin-bottom:4px;">1:1 상담 안내</div>
+          <h3 id="inqTitle" style="font-size:19px;font-weight:700;"></h3>
+        </div>
+        <button class="modal-close" onclick="closeInq()" aria-label="닫기">✕</button>
+      </div>
+      <div class="notice-pill" id="inqMsg"></div>
+      <div class="spec-list" style="margin-top:0;">
+        <div class="spec-row"><span class="spec-label">카카오톡 ID</span><span class="spec-val" style="font-family:'JetBrains Mono',monospace;user-select:all;-webkit-user-select:all;">notbam69</span></div>
+        <div class="spec-row"><span class="spec-label">LINE ID</span><span class="spec-val" style="font-family:'JetBrains Mono',monospace;user-select:all;-webkit-user-select:all;">notbamshop</span></div>
+      </div>
+      <p style="font-size:12px;color:var(--text-dim);margin-bottom:14px;">카카오톡에서 <strong>notbam69</strong>를 검색하거나, 아래 버튼으로 LINE 상담을 바로 열 수 있어요.</p>
+      <div class="contact-actions">
+        <a class="btn btn-line" style="flex:1;" href="https://line.me/R/ti/p/~notbamshop">LINE 바로가기</a>
+        <button class="btn btn-ghost" onclick="closeInq()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      {
+        id: 'collar',
+        title: '목갑 (초커)',
+        desc: '목선을 따라 안정감 있게 감싸는 초커 & 체인 라인업입니다. 이미지를 누르면 상세보기가 열립니다.'
+      },
+      {
+        id: 'cuffs',
+        title: '수족갑',
+        desc: '손목과 발목에 맞춰 조절 가능한 가죽 커프스 컬렉션입니다. 이미지를 누르면 상세보기가 열립니다.'
+      },
+      {
+        id: 'belt',
+        title: '바디 벨트 · 세트',
+        desc: '바디 스트랩 및 전체 라인업을 한 번에 맞추는 세트 구성입니다. 이미지를 누르면 상세보기가 열립니다.'
+      },
+      {
+        id: 'wearing',
+        title: '착용이미지',
+        desc: '실제 착용 컷 및 스타일링 레퍼런스를 모아두는 공간입니다.'
+      },
+      {
+        id: 'impact',
+        title: '타격도구',
+        desc: '가죽 패들, 스팽커 등 낮저밤이 타격도구 라인업입니다.'
+      }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 'NB-01',
+        cat: 'collar',
+        catLabel: '목갑 · 초커',
+        title: '스카이블루 하트 링 초커 & 체인',
+        sub: '파스텔 스카이블루와 화이트 투톤 레더에 실버 하트 O링, 매칭 체인 스트랩이 더해진 시그니처 목갑',
+        material: '투톤 사피아노/그레인 레더 · 실버 메탈',
+        size: '목둘레 조절 가능 (맞춤 상담)',
+        hardware: '하트 O링 · 탈부착 체인 스트랩',
+        img: 'images/collar.jpg'
+      },
+      {
+        id: 'NB-02',
+        cat: 'collar',
+        catLabel: '목갑 · 초커',
+        title: '블랙 리본 골드 스타 초커 & 체인',
+        sub: '매트 블랙 레더 리본과 골드 O링, 블랙 스타 참이 어우러진 시크한 무드의 골드 체인 목갑',
+        material: '매트 블랙 카우하이드 · 골드 메탈',
+        size: '목둘레 조절 가능 (맞춤 상담)',
+        hardware: '골드 O링 · 스타 참 · 탈부착 골드 체인',
+        img: 'images/collar-black-bow.jpg'
+      },
+      {
+        id: 'NB-03',
+        cat: 'cuffs',
+        catLabel: '수족갑',
+        title: '스카이블루 하트 커프스 4피스 풀세트',
+        sub: '손목과 발목을 함께 연출할 수 있는 4피스 커프스 구성과 중앙 O링 연결 체인 세트',
+        material: '투톤 레더 · 실버 리벳 & 하트 클래스프',
+        size: '손목/발목 둘레 조절형',
+        hardware: '하트 카라비너 · 멀티 연결 체인',
+        img: 'images/cuffs-4set.jpg'
+      },
+      {
+        id: 'NB-04',
+        cat: 'cuffs',
+        catLabel: '수족갑',
+        title: '하트 참 커프스 2피스 페어',
+        sub: '단독 팔찌 또는 발찌로 가볍게 착용하기 좋은 2피스 기본 커프스 세트',
+        material: '스카이블루 & 화이트 레더 · 실버 메탈',
+        size: 'Free (버클 조절 가능)',
+        hardware: '더블 스터드 리벳 · 하트 D링 참',
+        img: 'images/cuffs-pair.jpg'
+      },
+      {
+        id: 'NB-05',
+        cat: 'belt',
+        catLabel: '바디 벨트 · 세트',
+        title: '스카이블루 시그니처 풀 컬렉션',
+        sub: '목갑, 수족갑, 바디 스트랩과 체인을 한 번에 맞출 수 있는 낮저밤이 시그니처 풀 패키지',
+        material: '투톤 레더 풀 라인업 · 실버 하드웨어',
+        size: '체형별 사이즈 상담 후 맞춤 안내',
+        hardware: '하트 O링 · 연결 체인 · 핸드 스트랩 포함',
+        img: 'images/full-set.jpg'
+      },
+      { id: 'WR-01', cat: 'wearing', catLabel: '착용이미지', title: '블랙 리본 골드 스타 초커 착용컷', sub: '벨벳 레이스 룩과 매치한 블랙 리본 골드 스타 초커 스타일링', material: '매트 블랙 레더 · 골드 메탈', size: '맞춤 제작 가능', hardware: '골드 O링 & 스타 참', img: 'images/wearing-01.jpg' },
+      { id: 'WR-02', cat: 'wearing', catLabel: '착용이미지', title: '블랙&레드 투톤 오링 초커 착용컷', sub: '레드 안감과 블랙 스트랩 대비가 돋보이는 오링 초커 착용컷', material: '투톤 레더 · 실버 메탈', size: '맞춤 제작 가능', hardware: '실버 O링 & 리벳', img: 'images/wearing-02.jpg' },
+      { id: 'WR-03', cat: 'wearing', catLabel: '착용이미지', title: '블랙&골드 하트 스터드 초커 착용컷', sub: '골드 스터드와 하트 링 포인트가 들어간 블랙 초커 착용컷', material: '블랙 레더 · 골드 메탈', size: '맞춤 제작 가능', hardware: '골드 하트 O링', img: 'images/wearing-03.jpg' },
+      { id: 'WR-04', cat: 'wearing', catLabel: '착용이미지', title: '블랙 하트 링 나이트룩 착용컷', sub: '레더 재킷과 함께 매치한 시크한 밤 무드 착용컷', material: '블랙 레더 · 건메탈', size: '맞춤 제작 가능', hardware: '하트 O링 & 아일렛', img: 'images/wearing-04.jpg' },
+      { id: 'WR-05', cat: 'wearing', catLabel: '착용이미지', title: '블랙 하트 링 데이룩 착용컷', sub: '캐주얼한 낮 스타일링에도 자연스럽게 어우러지는 착용컷', material: '블랙 레더 · 실버 메탈', size: '맞춤 제작 가능', hardware: '하트 O링 & 아일렛', img: 'images/wearing-05.jpg' },
+      { id: 'WR-06', cat: 'wearing', catLabel: '착용이미지', title: '핑크&블랙 투톤 하트 초커 착용컷', sub: '소프트 핑크 안감과 블랙 스트랩의 투톤 하트 초커', material: '투톤 레더 · 골드 메탈', size: '맞춤 제작 가능', hardware: '하트 O링', img: 'images/wearing-06.jpg' },
+      { id: 'WR-07', cat: 'wearing', catLabel: '착용이미지', title: '스카이블루&화이트 하트 초커 착용컷', sub: '파스텔 스카이블루 가디건과 맞춘 부드러운 데이룩', material: '투톤 레더 · 실버 메탈', size: '맞춤 제작 가능', hardware: '실버 하트 O링', img: 'images/wearing-07.jpg' },
+      { id: 'WR-08', cat: 'wearing', catLabel: '착용이미지', title: '라벤더&블랙 오링 초커 착용컷', sub: '라벤더 컬러 스트랩과 블랙 베이스의 화사한 매칭', material: '투톤 레더 · 실버 메탈', size: '맞춤 제작 가능', hardware: '실버 O링 & 스터드', img: 'images/wearing-08.jpg' },
+      { id: 'WR-09', cat: 'wearing', catLabel: '착용이미지', title: '화이트&레드 리본 초커 착용컷', sub: '화이트 스트랩 위 버건디 레드 리본이 포인트인 착용컷', material: '투톤 레더 · 골드 메탈', size: '맞춤 제작 가능', hardware: '골드 O링 & 리본', img: 'images/wearing-09.jpg' },
+      { id: 'WR-10', cat: 'wearing', catLabel: '착용이미지', title: '브레이드 블랙 하트 참 초커 착용컷', sub: '얇게 땋은 브레이드 레더와 미니 골드 하트 참', material: '브레이드 레더 · 골드 메탈', size: '맞춤 제작 가능', hardware: '미니 하트 참 & D링', img: 'images/wearing-10.jpg' },
+      { id: 'WR-11', cat: 'wearing', catLabel: '착용이미지', title: '블랙&골드 하트 링 스터드 착용컷', sub: '슬리브리스 탑과 심플하게 매치한 블랙&골드 초커', material: '블랙 레더 · 골드 메탈', size: '맞춤 제작 가능', hardware: '골드 하트 O링', img: 'images/wearing-11.jpg' },
+      { id: 'WR-12', cat: 'wearing', catLabel: '착용이미지', title: '레드&블랙 하트 벨 초커 착용컷', sub: '강렬한 레드 레더와 방울 참이 더해진 포인트 초커', material: '투톤 레더 · 골드 메탈', size: '맞춤 제작 가능', hardware: '하트 O링 & 레드 벨', img: 'images/wearing-12.jpg' },
+      { id: 'WR-13', cat: 'wearing', catLabel: '착용이미지', title: '스카이블루&핑크 하트 초커 착용컷', sub: '스카이블루와 핑크 컬러 조합의 파스텔 하트 초커', material: '투톤 레더 · 실버 메탈', size: '맞춤 제작 가능', hardware: '하트 O링 & 스터드', img: 'images/wearing-13.jpg' },
+      { id: 'WR-14', cat: 'wearing', catLabel: '착용이미지', title: '브레이드 블랙 초승달 참 초커 착용컷', sub: '브레이드 레더에 고양이 초승달 팬던트가 달린 데일리 초커', material: '브레이드 레더 · 실버 메탈', size: '맞춤 제작 가능', hardware: '초승달 팬던트', img: 'images/wearing-14.jpg' },
+      { id: 'WR-15', cat: 'wearing', catLabel: '착용이미지', title: '퍼플&블랙 오링 초커 착용컷', sub: '딥 퍼플과 블랙 레더의 개성 있는 오링 초커 스타일링', material: '투톤 레더 · 실버 메탈', size: '맞춤 제작 가능', hardware: '실버 O링', img: 'images/wearing-15.jpg' },
+      { id: 'WR-16', cat: 'wearing', catLabel: '착용이미지', title: '스카이블루&라벤더 하트 초커 착용컷', sub: '스카이블루와 라벤더 투톤의 부드러운 파스텔 무드', material: '투톤 레더 · 실버 메탈', size: '맞춤 제작 가능', hardware: '실버 하트 O링', img: 'images/wearing-16.jpg' },
+      { id: 'WR-17', cat: 'wearing', catLabel: '착용이미지', title: '화이트&레드 리본 세일러 착용컷', sub: '세일러 룩과 어우러진 화이트&레드 리본 스타 초커', material: '투톤 레더 · 골드 메탈', size: '맞춤 제작 가능', hardware: '골드 O링 & 스타 참', img: 'images/wearing-17.jpg' },
+      { id: 'WR-18', cat: 'wearing', catLabel: '착용이미지', title: '세이지그린&화이트 하트 체인 착용컷', sub: '차분한 세이지그린과 화이트 레더, 드롭 골드 체인 스타일', material: '투톤 레더 · 골드 메탈', size: '맞춤 제작 가능', hardware: '하트 O링 & 드롭 체인', img: 'images/wearing-18.jpg' },
+      { id: 'IM-01', cat: 'impact', catLabel: '타격도구', title: '블랙&화이트 스플릿 패들', sub: '블랙 레더 슬릿 바디에 화이트 핸들과 실버 리벳이 더해진 스플릿 패들', material: '투톤 레더 · 실버 리벳 & O링', size: '표준 핸디 사이즈', hardware: '하단 메탈 O링', img: 'images/impact-01.png' },
+      { id: 'IM-02', cat: 'impact', catLabel: '타격도구', title: '버건디&화이트 스플릿 패들', sub: '깊은 버건디 컬러와 화이트 스트랩 대비가 돋보이는 스플릿 패들', material: '버건디 & 화이트 레더 · 실버 메탈', size: '표준 핸디 사이즈', hardware: '하단 메탈 O링', img: 'images/impact-02.png' },
+      { id: 'IM-03', cat: 'impact', catLabel: '타격도구', title: '블랙&퍼플 솔리드 패들', sub: '매트 블랙 바디와 퍼플 텍스처 핸들이 어우러진 묵직한 솔리드 패들', material: '헤비 블랙 레더 · 퍼플 텍스처 핸들', size: '표준 핸디 사이즈', hardware: '실버 스크류 & 하단 O링', img: 'images/impact-03.png' }
+    ];
+
+    let currentItem = null;
+    const rotState = {};
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initShowcase() {
+      const el = document.getElementById('showcaseList');
+      el.innerHTML = CATEGORIES.map(cat => {
+        const items = shuffle(PRODUCTS.filter(p => p.cat === cat.id));
+        rotState[cat.id] = { items, idx: 0 };
+        if (items.length === 0) {
+          return `
+            <article class="rot-card">
+              <div class="rot-head" onclick="openCategory('${cat.id}')">
+                <span class="rot-cat-name">${cat.title}</span>
+                <span class="rot-cat-link">준비 중 →</span>
+              </div>
+              <div class="rot-stage" onclick="openCategory('${cat.id}')">
+                <div class="rot-empty">
+                  <strong>사진 준비 중</strong>
+                  <span>곧 새로운 이미지가 업데이트됩니다</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+        const first = items[0];
+        const dots = items.length > 6
+          ? `<span class="rot-prod-code" style="font-size:11px;opacity:0.9;">1 / ${items.length}</span>`
+          : items.map((_, i) => `<span class="rot-dot ${i === 0 ? 'on' : ''}"></span>`).join('');
+        return `
+          <article class="rot-card">
+            <div class="rot-head" onclick="openCategory('${cat.id}')">
+              <span class="rot-cat-name">${cat.title}</span>
+              <span class="rot-cat-link">전체 ${items.length}종 →</span>
+            </div>
+            <div class="rot-stage" id="stage-${cat.id}" onclick="openCurrentRot('${cat.id}')">
+              <img src="${first.img}" alt="${first.title}" id="img-${cat.id}" />
+              <div class="rot-overlay">
+                <div>
+                  <span class="rot-prod-code" id="code-${cat.id}">${first.id}</span>
+                  <span class="rot-prod-title" id="title-${cat.id}">${first.title}</span>
+                </div>
+                <div class="rot-dots" id="dots-${cat.id}">${dots}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      setInterval(() => {
+        CATEGORIES.forEach(cat => {
+          const st = rotState[cat.id];
+          if (!st || st.items.length <= 1) return;
+          // Pick a random next index different from current
+          let nextIdx = Math.floor(Math.random() * st.items.length);
+          if (nextIdx === st.idx) {
+            nextIdx = (st.idx + 1) % st.items.length;
+          }
+          st.idx = nextIdx;
+          const item = st.items[nextIdx];
+          const imgEl = document.getElementById(`img-${cat.id}`);
+          if (!imgEl) return;
+          imgEl.classList.add('fading');
+          setTimeout(() => {
+            imgEl.src = item.img;
+            imgEl.alt = item.title;
+            document.getElementById(`code-${cat.id}`).textContent = item.id;
+            document.getElementById(`title-${cat.id}`).textContent = item.title;
+            const dotsEl = document.getElementById(`dots-${cat.id}`);
+            dotsEl.innerHTML = st.items.length > 6
+              ? `<span class="rot-prod-code" style="font-size:11px;opacity:0.9;">${nextIdx + 1} / ${st.items.length}</span>`
+              : st.items.map((_, i) => `<span class="rot-dot ${i === nextIdx ? 'on' : ''}"></span>`).join('');
+            imgEl.classList.remove('fading');
+          }, 220);
+        });
+      }, 3200);
+    }
+
+    function openCurrentRot(catId) {
+      const st = rotState[catId];
+      if (!st) return;
+      openProduct(st.items[st.idx].id);
+    }
+
+    function setActiveMenu(viewId) {
+      document.querySelectorAll('.menu-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+    }
+
+    function goHome() {
+      document.getElementById('homeView').classList.add('active');
+      document.getElementById('catView').classList.remove('active');
+      setActiveMenu('home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCategory(catId) {
+      const cat = CATEGORIES.find(c => c.id === catId);
+      if (!cat) return;
+
+      document.getElementById('homeView').classList.remove('active');
+      document.getElementById('catView').classList.add('active');
+      setActiveMenu(catId);
+
+      document.getElementById('catViewTitle').textContent = cat.title;
+      document.getElementById('catViewDesc').textContent = cat.desc;
+
+      const list = PRODUCTS.filter(p => p.cat === catId);
+      if (list.length === 0) {
+        document.getElementById('previewGrid').innerHTML = `
+          <div style="grid-column:1/-1;background:var(--bg-card);border:1px dashed var(--border-strong);border-radius:var(--radius);padding:44px 20px;text-align:center;color:var(--text-muted);">
+            <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px;">아직 등록된 이미지가 없어요</div>
+            <div style="font-size:13px;">제품이나 착용 사진을 올려주시면 바로 이 자리에 채워집니다.</div>
+          </div>
+        `;
+      } else {
+        document.getElementById('previewGrid').innerHTML = list.map(p => `
+          <article class="preview-card" onclick="openProduct('${p.id}')">
+            <div class="preview-img-wrap">
+              <img src="${p.img}" alt="${p.title}" />
+              <span class="card-code">${p.id}</span>
+            </div>
+            <div class="preview-caption">
+              <span class="preview-name">${p.title}</span>
+              <span class="preview-tap">상세보기</span>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openProduct(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      currentItem = p;
+      document.getElementById('mCode').textContent = `${p.id} · ${p.catLabel}`;
+      document.getElementById('mTitle').textContent = p.title;
+      document.getElementById('mVisual').innerHTML = `<img src="${p.img}" alt="${p.title}" />`;
+      document.getElementById('mDesc').textContent = p.sub;
+      document.getElementById('mSpecs').innerHTML = `
+        <div class="spec-row"><span class="spec-label">소재</span><span class="spec-val">${p.material}</span></div>
+        <div class="spec-row"><span class="spec-label">사이즈</span><span class="spec-val">${p.size}</span></div>
+        <div class="spec-row"><span class="spec-label">하드웨어</span><span class="spec-val">${p.hardware}</span></div>
+      `;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+      currentItem = null;
+    }
+
+    function openInquiry(item) {
+      document.getElementById('inqTitle').textContent = `카카오톡 · LINE 1:1 문의`;
+      document.getElementById('inqMsg').textContent = item
+        ? `모델 [${item.id} ${item.title}] 문의 시 아래 아이디로 편하게 연락해 주세요.`
+        : `아래 아이디를 추가하시면 1:1 상담으로 바로 연결됩니다.`;
+      document.getElementById('inqBackdrop').classList.add('open');
+    }
+
+    function closeInq() {
+      document.getElementById('inqBackdrop').classList.remove('open');
+    }
+
+    initShowcase();
+  </script>
+</body>
+</html>
