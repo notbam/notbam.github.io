@@ -2418,9 +2418,11 @@
       }
 
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function () {
+        var registerSW = function () {
           navigator.serviceWorker.register('sw.js').catch(function () {});
-        });
+        };
+        if (document.readyState === 'complete') registerSW();
+        else window.addEventListener('load', registerSW);
       }
 
       window.addEventListener('beforeinstallprompt', function (e) {
