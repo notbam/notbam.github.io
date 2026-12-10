@@ -12,6 +12,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>낮저밤이 · NOTBAM</title>
+  <meta name="description" content="낮저밤이(NOTBAM) — 목갑 · 수족갑 · 바디 벨트 · 스팽도구 컬렉션. 카카오톡 notbam69 / LINE notbamshop 문의." />
+
+  <!-- 홈 화면 설치(PWA) -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#faf8f5" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="낮저밤이" />
+  <meta name="application-name" content="낮저밤이" />
   <style>
     :root {
       --bg: #faf8f5;
@@ -25,6 +38,7 @@
       --sky: #6b9ac4;
       --sky-soft: rgba(107, 154, 196, 0.13);
       --sky-deep: #48759e;
+      --notbam-red: #cc0010;
       --kakao: #fee500;
       --kakao-text: #191919;
       --line: #06c755;
@@ -1082,6 +1096,216 @@
         justify-content: center;
       }
     }
+
+    /* ── 홈 화면 설치(PWA) 안내 ───────────────────────────── */
+    .install-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(20, 18, 16, 0.55);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .install-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .install-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+    }
+
+    .install-card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 24px 22px calc(18px + env(safe-area-inset-bottom));
+      text-align: center;
+      animation: installUp 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+
+    @media (min-width: 640px) {
+      .install-card {
+        border-radius: 22px;
+        padding: 26px 24px 22px;
+      }
+    }
+
+    @keyframes installUp {
+      from {
+        transform: translateY(18px);
+        opacity: 0;
+      }
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+
+    .install-x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .install-app-icon {
+      display: block;
+      width: 66px;
+      height: 66px;
+      margin: 2px auto 12px;
+      border-radius: 17px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(45, 42, 38, 0.16);
+    }
+
+    .install-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .install-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--text);
+    }
+
+    .install-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+
+    .install-go {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--notbam-red);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.1px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(204, 0, 16, 0.22);
+    }
+
+    .install-go:active {
+      transform: translateY(1px);
+    }
+
+    .install-steps {
+      list-style: none;
+      text-align: left;
+      margin: 16px 0 2px;
+      padding: 12px 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .install-steps li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      padding: 5px 0;
+    }
+
+    .install-steps li b {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .install-steps .num {
+      flex: 0 0 18px;
+      height: 18px;
+      margin-top: 1px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--sky-deep);
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .install-share-ico {
+      display: inline-block;
+      vertical-align: -2px;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      line-height: 15px;
+      color: var(--sky-deep);
+      font-weight: 700;
+    }
+
+    .install-note {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .install-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .install-actions button {
+      flex: 1;
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .install-actions .install-later {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .floating-menu-item.install-menu {
+      color: var(--notbam-red);
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -2045,6 +2269,7 @@
     <button class="floating-menu-item" onclick="selectFloatingMenu('belt')">바디 벨트 · 세트</button>
     <button class="floating-menu-item" onclick="selectFloatingMenu('impact')">스팽도구</button>
     <button class="floating-menu-item" onclick="selectFloatingMenu('wearing')">착용이미지</button>
+    <button class="floating-menu-item install-menu" id="installMenuBtn" onclick="openInstallGuide()">📲 홈 화면에 추가</button>
   </div>
   <button class="floating-home-btn" onclick="toggleFloatingMenu()" aria-label="카테고리 메뉴 열기">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -2053,5 +2278,175 @@
       <line x1="4" y1="18" x2="20" y2="18"></line>
     </svg>
   </button>
+
+  <!-- 홈 화면 설치(PWA) 안내 -->
+  <div class="install-backdrop" id="installBackdrop" onclick="if(event.target===this) closeInstallGuide()">
+    <div class="install-card" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+      <button class="install-x" onclick="closeInstallGuide()" aria-label="닫기">✕</button>
+      <img class="install-app-icon" src="apple-touch-icon.png" alt="낮저밤이 앱 아이콘" />
+      <div class="install-kicker">ADD TO HOME SCREEN</div>
+      <div class="install-title" id="installTitle">낮저밤이를 홈 화면에</div>
+      <p class="install-sub" id="installSub">아이콘 한 번으로 주소창 없이 바로 열립니다.</p>
+      <div id="installBody"></div>
+      <div class="install-actions">
+        <button class="install-never" onclick="hideInstallGuide()">다시 보지 않기</button>
+        <button class="install-later" onclick="closeInstallGuide()">나중에</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ── 홈 화면 설치(PWA) 안내 ───────────────────────────────
+       · Android Chrome: beforeinstallprompt 를 붙잡아 원클릭 설치
+       · iOS Safari: 공유 → 홈 화면에 추가 안내
+       · 카톡·X 등 인앱 브라우저: 브라우저로 열기 안내
+       · 다시 보지 않기 → localStorage 저장
+       · notbam.github.io 에서만 동작(미니앱·로컬에서는 조용히 꺼진다) */
+    (function () {
+      var HIDE_KEY = 'notbam.install.hide';
+      var SESSION_KEY = 'notbam.install.shown';
+      var backdrop = document.getElementById('installBackdrop');
+      var body = document.getElementById('installBody');
+      var sub = document.getElementById('installSub');
+      var menuBtn = document.getElementById('installMenuBtn');
+      var bip = null;
+
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/.test(ua);
+      var inApp = /KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER\(inapp|DaumApps|Twitter/i.test(ua);
+      var standalone = false;
+      try {
+        standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.matchMedia('(display-mode: fullscreen)').matches ||
+          navigator.standalone === true;
+      } catch (e) {}
+      var onSite = location.protocol === 'https:' && /\.github\.io$|\.notbam\.kr$|^notbam\.kr$/.test(location.hostname);
+
+      function read(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function write(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+      function readSession(key) {
+        try { return sessionStorage.getItem(key); } catch (e) { return null; }
+      }
+
+      function step(n, text) {
+        return '<li><span class="num">' + n + '</span><span>' + text + '</span></li>';
+      }
+
+      function render() {
+        var html = '';
+        if (bip) {
+          sub.textContent = '앱처럼 한 번에 열 수 있어요. 주소창 없이 전체 화면으로 켜집니다.';
+          html = '<button class="install-go" id="installGo">바로 설치하기</button>' +
+            '<p class="install-note">버튼을 누르고 [설치]를 고르면 홈 화면에 낮저밤이 아이콘이 생깁니다.</p>';
+        } else if (inApp) {
+          sub.textContent = '카톡·X 같은 앱 안에서는 홈 화면 추가가 막혀 있어요.';
+          html = '<ol class="install-steps">' +
+            step(1, '오른쪽 위 <b>⋮</b> 또는 <b>공유</b> 버튼을 누릅니다.') +
+            step(2, '<b>“다른 브라우저로 열기”</b> · <b>“Safari로 열기”</b> 를 고릅니다.') +
+            step(3, '열린 브라우저에서 <b>공유 → 홈 화면에 추가</b>를 누르면 끝.') +
+            '</ol>';
+        } else if (isIOS) {
+          sub.textContent = '사파리에서 두 번만 누르면 끝납니다.';
+          html = '<ol class="install-steps">' +
+            step(1, '사파리 하단(또는 상단)의 <b>공유 버튼</b> <span class="install-share-ico">↑</span> 을 누릅니다.') +
+            step(2, '목록에서 <b>“홈 화면에 추가”</b> 를 고릅니다.') +
+            step(3, '오른쪽 위 <b>“추가”</b> 를 누르면 홈 화면에 낮저밤이 아이콘이 생깁니다.') +
+            '</ol>';
+        } else if (isAndroid) {
+          sub.textContent = '브라우저 메뉴에서 두 번이면 끝납니다.';
+          html = '<ol class="install-steps">' +
+            step(1, '브라우저 오른쪽 위 <b>⋮ 메뉴</b> 를 누릅니다.') +
+            step(2, '<b>“앱 설치”</b> 또는 <b>“홈 화면에 추가”</b> 를 고릅니다.') +
+            step(3, '<b>“설치”</b> 를 누르면 홈 화면에 낮저밤이 아이콘이 생깁니다.') +
+            '</ol>';
+        } else {
+          sub.textContent = 'PC 브라우저에서도 앱처럼 설치할 수 있어요.';
+          html = '<ol class="install-steps">' +
+            step(1, '크롬·엣지: 주소창 오른쪽 <b>설치 아이콘</b> 또는 <b>⋮ 메뉴 → 앱 → 이 사이트를 앱으로 설치</b>.') +
+            step(2, '사파리(맥): 메뉴 막대 <b>파일 → Dock에 추가</b>.') +
+            step(3, '설치하면 바탕화면·Dock에서 낮저밤이를 바로 열 수 있습니다.') +
+            '</ol>';
+        }
+        body.innerHTML = html;
+        var go = document.getElementById('installGo');
+        if (go) {
+          go.addEventListener('click', function () {
+            if (!bip) return;
+            var ev = bip;
+            bip = null;
+            ev.prompt();
+            if (ev.userChoice && ev.userChoice.then) {
+              ev.userChoice.then(function (choice) {
+                if (choice && choice.outcome === 'accepted') {
+                  write(HIDE_KEY, '1');
+                  closeInstallGuide();
+                }
+              });
+            }
+            closeInstallGuide();
+          });
+        }
+      }
+
+      window.openInstallGuide = function () {
+        if (standalone) return;
+        document.getElementById('floatingMenuSheet').classList.remove('open');
+        document.getElementById('floatingMenuBackdrop').classList.remove('open');
+        render();
+        backdrop.classList.add('open');
+      };
+
+      window.closeInstallGuide = function () {
+        backdrop.classList.remove('open');
+      };
+
+      window.hideInstallGuide = function () {
+        write(HIDE_KEY, '1');
+        backdrop.classList.remove('open');
+      };
+
+      if (!onSite) {
+        // 미니앱·로컬 파일에서는 설치 기능을 쓰지 않는다.
+        if (menuBtn) menuBtn.style.display = 'none';
+        return;
+      }
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js').catch(function () {});
+        });
+      }
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        bip = e;
+        if (backdrop.classList.contains('open')) render();
+      });
+
+      window.addEventListener('appinstalled', function () {
+        write(HIDE_KEY, '1');
+        closeInstallGuide();
+      });
+
+      if (standalone) {
+        if (menuBtn) menuBtn.style.display = 'none';
+        return;
+      }
+
+      // 첫 방문 안내: 한 세션에 한 번만, '다시 보지 않기'면 아예 띄우지 않는다.
+      if (read(HIDE_KEY) === '1' || readSession(SESSION_KEY) === '1') return;
+      setTimeout(function () {
+        if (backdrop.classList.contains('open')) return;
+        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+        openInstallGuide();
+      }, 2600);
+    })();
+  </script>
 </body>
 </html>
