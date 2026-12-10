@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>notbam.kr PWA 확인 페이지</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <script>
+    try { localStorage.removeItem('notbam.install.hide'); sessionStorage.removeItem('notbam.install.shown'); } catch (e) {}
+  </script>
+  <style>
+    body { margin: 0; font-family: 'Noto Serif KR', serif; color: #111; background: #fff; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 90px 24px; }
+    h1 { font-weight: 400; font-size: 26px; letter-spacing: -0.01em; }
+    p { font-family: system-ui, sans-serif; font-weight: 300; color: #4a4a4a; line-height: 1.7; }
+    .rule { height: 1px; background: #e5e5e2; margin: 28px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>NOTBAM — 확인 페이지</h1>
+    <div class="rule"></div>
+    <p>notbam.kr 에 넣을 홈 화면 설치 안내(pwa-install.js)를 확인하는 임시 페이지입니다. 잠시 뒤 설치 안내가 뜹니다.</p>
+  </div>
+  <script defer src="pwa-install.js"></script>
+</body>
+</html>
