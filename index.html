@@ -2021,7 +2021,7 @@
       { id: 'WR-28', cat: 'wearing', catLabel: '착용이미지', title: '리얼독목갑(푸에블로베지터블가죽) 네이비with건메탈 착용컷', sub: '아이보리 실크 슬립 룩과 매치한 리얼독목갑(푸에블로베지터블가죽) 네이비with건메탈 · 하트 O링 포인트 착용컷', material: '푸에블로 베지터블 가죽 (네이비) · 에나멜 포인트 · 건메탈', size: '맞춤 제작 가능', hardware: '건메탈 하트 O링 · 가죽 하트 참 · 스터드', img: 'images/wearing-28.jpg' },
       { id: 'WR-29', cat: 'wearing', catLabel: '착용이미지', title: '올가미 목갑 블랙&레드with골드 착용컷', sub: '에메랄드 실크 슬립 룩과 매치한 올가미 목갑 블랙&레드with골드 · 골드 O링 포인트 바미 착용컷', material: '블랙 카우하이드 · 레드 안감 · 골드 메탈', size: '맞춤 제작 가능', hardware: '골드 O링 · 골드 리벳 · 골드 버클', img: 'images/wearing-29.jpg' },
       { id: 'WR-30', cat: 'wearing', catLabel: '착용이미지', title: '리얼독 마이펫 핑크&블랙with골드 착용컷', sub: '샴페인 실크 슬립 룩과 매치한 리얼독 마이펫 핑크&블랙with골드 · 골드 O링 포인트 바미 착용컷', material: '핑크 카우하이드 · 블랙 스트랩 · 골드 메탈', size: '맞춤 제작 가능', hardware: '골드 사각 플레이트 O링 · 골드 리벳', img: IMG_WR30 },
-      { id: 'WR-31', cat: 'wearing', catLabel: '착용이미지', title: '하트브컨목갑 그레이&블랙with건메탈 착용컷', sub: '고양이귀와 블랙 레이스 안대 룩으로 매치한 하트브컨목갑 그레이&블랙with건메탈 · 건메탈 하트 O링 포인트 바미 착용컷', material: '그레이 카우하이드 · 블랙 안감 · 건메탈', size: '맞춤 제작 가능', hardware: '건메탈 하트 O링 · D링 · 리벳', img: IMG_WR31 },
+      { id: 'WR-31', cat: 'wearing', catLabel: '착용이미지', title: '하트브컨목갑 그레이&블랙with건메탈 착용컷', sub: '고양이귀와 블랙 레이스 안대 룩으로 매치한 하트브컨목갑 그레이&블랙with건메탈 · 건메탈 하트 O링 포인트 바미 착용컷', material: '그레이 카우하이드 · 블랙 안감 · 건메탈', size: '맞춤 제작 가능', hardware: '건메탈 하트 O링 · D링 · 리벳', img: IMG_WR31, pos: '50% 92%' },
       { id: 'IM-01', cat: 'impact', catLabel: '스팽도구', title: '블랙&화이트 드레곤 텅', sub: '블랙 레더 슬릿 바디에 화이트 핸들과 실버 리벳이 더해진 드레곤 텅', material: '투톤 레더 · 실버 리벳 & O링', size: '표준 핸디 사이즈', hardware: '하단 메탈 O링', img: 'images/impact-01.png' },
       { id: 'IM-02', cat: 'impact', catLabel: '스팽도구', title: '버건디&화이트 드레곤 텅', sub: '깊은 버건디 컬러와 화이트 스트랩 대비가 돋보이는 드레곤 텅', material: '버건디 & 화이트 레더 · 실버 메탈', size: '표준 핸디 사이즈', hardware: '하단 메탈 O링', img: 'images/impact-02.png' },
       { id: 'IM-03', cat: 'impact', catLabel: '스팽도구', title: '블랙&퍼플 통가죽패들', sub: '매트 블랙 바디와 퍼플 텍스처 핸들이 어우러진 묵직한 통가죽패들', material: '헤비 블랙 레더 · 퍼플 텍스처 핸들', size: '표준 핸디 사이즈', hardware: '실버 스크류 & 하단 O링', img: 'images/impact-03.png' }
@@ -2040,6 +2040,11 @@
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
+    }
+
+    // 세로로 긴 사진은 4:3 카드에서 가운데가 잘리므로, 상품별 초점(pos)으로 보여 줄 위치를 지정한다
+    function posStyle(p) {
+      return (p && p.pos) ? ` style="object-position:${p.pos}"` : '';
     }
 
     function initShowcase() {
@@ -2064,6 +2069,7 @@
           `;
         }
         const first = items[0];
+        const firstPos = posStyle(first);
         const dots = items.length > 6
           ? `<span class="rot-prod-code" style="font-size:11px;opacity:0.9;">1 / ${items.length}</span>`
           : items.map((_, i) => `<span class="rot-dot ${i === 0 ? 'on' : ''}"></span>`).join('');
@@ -2074,7 +2080,7 @@
               <span class="rot-cat-link">전체보기 →</span>
             </div>
             <div class="rot-stage" id="stage-${cat.id}" onclick="openCurrentRot('${cat.id}')">
-              <img src="${first.img}" alt="${first.title}" id="img-${cat.id}" />
+              <img src="${first.img}" alt="${first.title}" id="img-${cat.id}"${firstPos} />
               <div class="rot-overlay">
                 <div>
                   <span class="rot-prod-code" id="code-${cat.id}">${first.id}</span>
@@ -2104,6 +2110,7 @@
           setTimeout(() => {
             imgEl.src = item.img;
             imgEl.alt = item.title;
+            imgEl.style.objectPosition = item.pos || '50% 50%';
             document.getElementById(`code-${cat.id}`).textContent = item.id;
             document.getElementById(`title-${cat.id}`).textContent = item.title;
             const dotsEl = document.getElementById(`dots-${cat.id}`);
@@ -2158,7 +2165,7 @@
         document.getElementById('previewGrid').innerHTML = list.map(p => `
           <article class="preview-card" onclick="openProduct('${p.id}')">
             <div class="preview-img-wrap">
-              <img src="${p.img}" alt="${p.title}" />
+              <img src="${p.img}" alt="${p.title}"${posStyle(p)} />
               <span class="card-code">${p.id}</span>
             </div>
             <div class="preview-caption">
@@ -2204,7 +2211,7 @@
       const strip = document.getElementById('mThumbs');
 
       vis.innerHTML = `
-        <img id="mImg" src="${galImgs[0]}" alt="${p.title}" />
+        <img id="mImg" src="${galImgs[0]}" alt="${p.title}"${posStyle(p)} />
         ${n > 1 ? `
         <button class="gal-nav prev" onclick="galStep(-1)" aria-label="이전 사진">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"></polyline></svg>
