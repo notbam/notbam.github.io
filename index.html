@@ -945,6 +945,159 @@
       margin-bottom: 2px;
     }
 
+    /* 4b. 커스텀 컬러 스튜디오 진입 배너 */
+    .studio-entry-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 18px 20px 0;
+    }
+
+    .studio-entry {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #fff9ef 0%, #f7ecdb 58%, #f1e3cd 100%);
+      border: 1px solid rgba(176, 138, 82, 0.34);
+      box-shadow: 0 8px 22px rgba(96, 74, 45, 0.09);
+      text-decoration: none;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .studio-entry::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 160% at 92% -30%, rgba(201, 164, 104, 0.22), transparent 60%);
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      .studio-entry:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px rgba(96, 74, 45, 0.13);
+      }
+    }
+
+    .studio-entry:active {
+      transform: scale(0.995);
+    }
+
+    .studio-entry-emblem {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #2b241d 0%, #1b1611 100%);
+      border: 1px solid rgba(219, 190, 145, 0.45);
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .studio-entry-copy {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .studio-entry-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #2b231b;
+      letter-spacing: 0.01em;
+    }
+
+    .studio-entry-sub {
+      font-size: 12px;
+      color: #8d7b62;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .studio-entry-go {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: #221e1a;
+      color: #f2e7d6;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .studio-entry-go i {
+      font-style: normal;
+      font-size: 12px;
+      color: #d8ba8c;
+    }
+
+    @media (max-width: 480px) {
+      .studio-entry-wrap {
+        padding: 14px 16px 0;
+      }
+
+      .studio-entry {
+        gap: 11px;
+        padding: 12px 14px;
+      }
+
+      .studio-entry-emblem {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+        border-radius: 11px;
+      }
+
+      .studio-entry-title {
+        font-size: 13.5px;
+      }
+
+      .studio-entry-sub {
+        font-size: 10.5px;
+        letter-spacing: -0.01em;
+      }
+
+      .studio-entry-go {
+        padding: 8px 12px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .studio-entry {
+        gap: 9px;
+        padding: 11px 12px;
+      }
+
+      .studio-entry-go-txt {
+        display: none;
+      }
+
+      .studio-entry-go {
+        padding: 9px 11px;
+        gap: 0;
+      }
+    }
+
     /* 5. CASTLE Community Banner */
     .castle-banner-wrap {
       max-width: var(--max-w);
@@ -1306,6 +1459,17 @@
       border-top: 1px solid var(--border);
       margin-top: 4px;
     }
+
+    a.floating-menu-item {
+      display: block;
+      box-sizing: border-box;
+      text-decoration: none;
+    }
+
+    .floating-menu-item.studio-menu {
+      color: #8a6a2f;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -1318,6 +1482,18 @@
       <div class="logo-en">NOTBAM.GITHUB.IO</div>
       <p class="logo-sub">목갑 · 수족갑 · 바디 벨트 · 스팽도구 컬렉션</p>
     </header>
+
+    <!-- 커스텀 컬러 스튜디오 진입 -->
+    <div class="studio-entry-wrap">
+      <a class="studio-entry" href="https://notbam.github.io/customizer/" aria-label="낮저밤이 커스텀 컬러 스튜디오 열기">
+        <span class="studio-entry-emblem" aria-hidden="true">🎨</span>
+        <span class="studio-entry-copy">
+          <span class="studio-entry-title">커스텀 컬러 스튜디오</span>
+          <span class="studio-entry-sub">24가지 인기 컬러 조합 미리보기</span>
+        </span>
+        <span class="studio-entry-go"><span class="studio-entry-go-txt">열어보기</span> <i>→</i></span>
+      </a>
+    </div>
 
     <!-- Category Menu -->
     <nav class="menu-bar" aria-label="카테고리 메뉴">
@@ -2390,6 +2566,7 @@
     <button class="floating-menu-item" onclick="selectFloatingMenu('belt')">바디 벨트 · 세트</button>
     <button class="floating-menu-item" onclick="selectFloatingMenu('impact')">스팽도구</button>
     <button class="floating-menu-item" onclick="selectFloatingMenu('wearing')">착용이미지</button>
+    <a class="floating-menu-item studio-menu" href="https://notbam.github.io/customizer/">🎨 커스텀 컬러 스튜디오</a>
     <button class="floating-menu-item install-menu" id="installMenuBtn" onclick="openInstallGuide()">📲 홈 화면에 추가</button>
   </div>
   <button class="floating-home-btn" onclick="toggleFloatingMenu()" aria-label="카테고리 메뉴 열기">
