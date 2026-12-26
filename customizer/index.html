@@ -12,6 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>낮저밤이 컬러 스튜디오</title>
+<meta name="description" content="낮저밤이 목갑 8종 × 인기 컬러 조합 37가지 — 바탕 + 띠 / 금속 색을 미리 보고 주문하세요.">
 <style>
   :root{
     --ink:#141110;
@@ -40,7 +41,14 @@
   .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 0}
 
   /* ---------- header ---------- */
-  header{padding:4px 2px 16px}
+  header{padding:2px 2px 16px}
+  .back-nav{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;
+    padding:6px 12px 6px 10px;border-radius:99px;
+    border:1px solid rgba(201,164,104,.32);background:rgba(201,164,104,.08);
+    color:#DCC49A;font-size:11.5px;letter-spacing:.01em;text-decoration:none;
+    transition:background .16s,border-color .16s}
+  .back-nav:hover{background:rgba(201,164,104,.17);border-color:rgba(201,164,104,.5)}
+  .back-nav i{font-style:normal;color:#C9A468}
   .brand{display:flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:.34em;color:var(--gold);font-weight:600;text-transform:uppercase}
   .brand::before{content:"";width:20px;height:1px;background:var(--gold);opacity:.75}
   h1{font-family:Hahmlet,Pretendard,serif;font-weight:600;font-size:26px;line-height:1.24;margin:9px 0 5px;color:#FBF4E8;letter-spacing:-.01em}
@@ -188,6 +196,7 @@
 <body>
 <div class="wrap">
   <header>
+    <a class="back-nav" href="../"><i>←</i> 낮저밤이 카탈로그로</a>
     <div class="brand">낮저밤이 NOTBAM</div>
     <h1>커스텀 컬러 스튜디오</h1>
     <p class="sub">8가지 목갑 디자인 · 37가지 인기 컬러 조합</p>
@@ -254,7 +263,6 @@
       <a class="btn line" id="btnKakao2" href="https://open.kakao.com/o/sFuM1ST" target="_blank" rel="noopener">카톡으로 문의</a>
       <button class="btn close" id="btnClose">닫기</button>
     </div>
-    <a class="ask" href="prompt:낮저밤이 컬러 스튜디오에서 고른 조합으로 주문 문의 문구를 만들어줘">분홍이에게 문의 문구 부탁하기</a>
   </div>
 </div>
 
@@ -503,7 +511,15 @@
     r.selectNodeContents(copyText); sel.removeAllRanges(); sel.addRange(r);
   }
   function closeSheet(){ sheet.classList.remove('open'); }
-  document.getElementById('btnCopy').addEventListener('click',openSheet);
+  function copyOrSheet(){
+    var text=copyLine();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        toast('조합명을 복사했어요 · 카톡에 붙여넣어 주세요');
+      }, function(){ openSheet(); });
+    } else { openSheet(); }
+  }
+  document.getElementById('btnCopy').addEventListener('click',copyOrSheet);
   document.getElementById('btnClose').addEventListener('click',closeSheet);
   sheet.addEventListener('click',function(e){ if(e.target===sheet) closeSheet(); });
 
